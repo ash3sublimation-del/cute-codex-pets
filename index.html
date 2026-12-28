@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美萌 Codex宠物</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#342b26;background:#faf8f2;font:16px/1.6 "Microsoft YaHei",sans-serif}
+main{width:min(1040px,94%);margin:6vh auto;text-align:center}
+h1{font-size:clamp(28px,4.6vw,46px);letter-spacing:-.04em;margin:0}
+header p{margin:4px 0 28px;color:#725f50}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5vw}
+article{min-width:0;border:1px solid #54351914;border-radius:28px;padding:28px 0 20px;background:#ffeab8}
+article:nth-child(2){background:#dbece7}
+article:nth-child(3){background:#f6dfd5}
+.pet{width:min(192px,96%);aspect-ratio:192/208;margin:auto;background-size:800% 1100%;background-repeat:no-repeat}
+h2{font-size:clamp(16px,2.6vw,24px);margin:18px 0 0}
+a{font-size:14px;color:inherit;text-underline-offset:4px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:28px auto 16px}
+button{color:inherit;background:white;font:inherit;cursor:pointer;padding:8px 16px;border:1px solid #dfd6c9;border-radius:40px}
+button:hover{border-color:#6a5847}
+button[aria-pressed=true]{background:#3e332d;color:white;border-color:#3e332d}
+footer{display:flex;align-items:center;justify-content:center;gap:16px;font-size:14px;color:#6c5a4c}
+[hidden]{display:none}
+@media(max-width:600px){article{padding:15px 0;border-radius:16px}h2{margin-top:8px}button{font-size:14px;padding:7px 13px}header p{font-size:14px}main{margin-top:4vh}}
+</style>
+<main>
+  <header><h1>美萌 Codex宠物</h1><p>选一个动作，看看三个小伙伴各有什么反应。</p></header>
+  <section aria-label="宠物预览">
+    <article><div class="pet"></div><h2>奶嘉祺</h2><a href="pets/naijiaqi/spritesheet.png" download="奶嘉祺.png">下载精灵图</a></article>
+    <article><div class="pet"></div><h2>安迪</h2><a href="pets/andy/spritesheet.png" download="安迪.png">下载精灵图</a></article>
+    <article><div class="pet"></div><h2>小孩</h2><a href="pets/xiaohai/spritesheet.png" download="小孩.png">下载精灵图</a></article>
+  </section>
+  <nav aria-label="选择动作"></nav>
+  <footer><button id="toggle">暂停</button><span id="hint" role="status"></span></footer>
+</main>
+<script>
+const pets = [...document.querySelectorAll('.pet')];
+for (const pet of pets) pet.style.backgroundImage = 'url("' + pet.parentNode.querySelector('a').getAttribute('href') + '")';
+const actions = [
+  ['日常', [1400,80,70,80,110,900]], ['向右跑', Array(8).fill(95)],
+  ['向左跑', Array(8).fill(95)], ['打招呼', [360,180,200,420]],
+  ['跳跃', [480,130,190,140,420]], ['出错', Array(8).fill(210)],
+  ['等待', Array(6).fill(250)], ['工作', Array(6).fill(160)],
+  ['检查', Array(6).fill(230)], ['看向我', []]
+];
+const nav = document.querySelector('nav'), toggle = document.querySelector('#toggle'), hint = document.querySelector('#hint');
+let action = 0, frame = 0, timer, paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(pet, row, column) {
+  pet.style.backgroundPosition = (column*100/7) + '% ' + (row*10) + '%';
+}
+function play() {
+  clearTimeout(timer);
+  const durations = actions[action][1];
+  toggle.hidden = !durations.length;
+  toggle.textContent = paused ? '播放' : '暂停';
+  if (!durations.length) {
+    pets.forEach(p => show(p, 0, 6));
+    hint.textContent = '移动鼠标，或在宠物身边轻点一下。';
+    return;
+  }
+  pets.forEach(p => show(p, action, frame));
+  hint.textContent = actions[action][0] + (paused ? ' · 已暂停' : ' · 循环播放');
+  if (!paused) timer = setTimeout(() => { frame = (frame+1) % durations.length; play(); }, durations[frame]);
+}
+actions.forEach(([name], i) => {
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.onclick = () => {
+    action = i;
+    frame = 0;
+    for (const b of nav.children) b.setAttribute('aria-pressed', String(button === b));
+    play();
+  };
+  nav.append(button);
+});
+toggle.onclick = () => { paused = !paused; play(); };
+function look(event) {
+  if (action !== 9) return;
+  for (const pet of pets) {
+    const rect = pet.getBoundingClientRect();
+    const x = event.clientX - rect.left - rect.width/2;
+    const y = event.clientY - rect.top - rect.height/2;
+    const index = (Math.round(Math.atan2(x,-y)*8/Math.PI)+16)%16;
+    if (Math.hypot(x,y)<10) show(pet,0,6);
+    else show(pet,9+Math.floor(index/8),index%8);
+  }
+}
+document.addEventListener('pointermove',look);
+document.addEventListener('pointerdown',look);
+nav.firstElementChild.click();
+</script>
+</html>
