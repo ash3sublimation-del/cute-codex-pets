@@ -10,12 +10,13 @@ main{width:min(1180px,94%);margin:6vh auto;text-align:center}
 h1{font-size:clamp(28px,4.6vw,46px);letter-spacing:-.04em;margin:0}
 header p{margin:4px 0 28px;color:#725f50}
 section{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2%}
-section article{flex:0 0 24%}
-@media(max-width:900px){section{row-gap:12px}section article{flex-basis:49%}}
+section article{flex:0 0 19%}
+@media(max-width:900px){section{row-gap:12px}section article{flex-basis:32%}}
 article{min-width:0;border:1px solid #54351914;border-radius:28px;padding:28px 0 20px;background:#ffeab8}
 article:nth-child(2){background:#dbece7}
 article:nth-child(3){background:#f6dfd5}
 article:nth-child(4){background:#eee2f6}
+article:nth-child(5){background:#dbe6f6}
 .pet{width:min(192px,96%);aspect-ratio:192/208;margin:auto;background-size:800% 1100%;background-repeat:no-repeat}
 h2{font-size:clamp(16px,2.6vw,24px);margin:18px 0 0}
 a{font-size:14px;color:inherit;text-underline-offset:4px}
@@ -25,15 +26,16 @@ button:hover{border-color:#6a5847}
 button[aria-pressed=true]{background:#3e332d;color:white;border-color:#3e332d}
 footer{display:flex;align-items:center;justify-content:center;gap:16px;font-size:14px;color:#6c5a4c}
 [hidden]{display:none}
-@media(max-width:600px){article{padding:15px 0;border-radius:16px}h2{margin-top:8px}button{font-size:14px;padding:7px 13px}header p{font-size:14px}main{margin-top:4vh}}
+@media(max-width:600px){section article{flex-basis:49%}article{padding:15px 0;border-radius:16px}h2{margin-top:8px}button{font-size:14px;padding:7px 13px}header p{font-size:14px}main{margin-top:4vh}}
 </style>
 <main>
-  <header><h1>美萌 Codex宠物</h1><p>选一个动作，看看四个小伙伴各有什么反应。</p></header>
+  <header><h1>美萌 Codex宠物</h1><p>选一个动作，看看五个小伙伴各有什么反应。</p></header>
   <section aria-label="宠物预览">
     <article><div class="pet"></div><h2>奶嘉祺</h2><a href="pets/naijiaqi/spritesheet.png" target="_blank" rel="noopener">查看精灵图</a></article>
     <article><div class="pet"></div><h2>安迪</h2><a href="pets/andy/spritesheet.png" target="_blank" rel="noopener">查看精灵图</a></article>
     <article><div class="pet"></div><h2>小孩</h2><a href="pets/xiaohai/spritesheet.png" target="_blank" rel="noopener">查看精灵图</a></article>
     <article><div class="pet"></div><h2>桂花肠</h2><a href="pets/guihuachang/spritesheet.png" target="_blank" rel="noopener">查看精灵图</a></article>
+    <article><div class="pet"></div><h2>旺仔</h2><a href="pets/wangzai/spritesheet.png" target="_blank" rel="noopener">查看精灵图</a></article>
   </section>
   <nav aria-label="选择动作"></nav>
   <footer><button id="toggle">暂停</button><span id="hint" role="status"></span></footer>
